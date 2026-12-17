@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>DOC INTELLIGENCE</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">DI</div><div><strong>DOC INTELLIGENCE</strong><small>UNIVERSAL ANALYZER</small></div></div>
+    <div class="side-label">ESPAÇO DE TRABALHO</div>
+    <a class="nav active" href="/">▦ &nbsp; Visão geral</a>
+    <a class="nav" href="#documents">▤ &nbsp; Documentos</a>
+    <div class="side-note"><span class="pulse"></span> Sistema local ativo</div>
+    <div class="sidebar-bottom">MVP · versão 0.1.0</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">CENTRAL DE DOCUMENTOS</span><h1>Visão geral</h1></div><div class="status"><span class="pulse"></span> Operacional</div></header>
+    <section class="cover-panel" aria-label="Capa do DOC INTELLIGENCE">
+      <img src="/static/cover.png" alt="DOC INTELLIGENCE, analisador universal de arquivos">
+    </section>
+    <section class="intro-line">
+      <div><span class="eyebrow">SEU ESPAÇO DE DOCUMENTOS</span><h2>Organize tudo em um só lugar.</h2><p>Importe, encontre e exporte informações com poucos toques.</p></div>
+      <span class="intro-mark">DI</span>
+    </section>
+    <section class="stats">
+      <article class="stat"><span>DOCUMENTOS IMPORTADOS</span><strong id="total">0</strong><small>Arquivos registrados</small></article>
+      <article class="stat"><span>FORMATOS ACEITOS</span><strong>10+</strong><small>PDF, Excel, Word, XML, imagens...</small></article>
+      <article class="stat"><span>PROCESSAMENTO</span><strong class="green">Ativo</strong><small>Extração local no servidor</small></article>
+    </section>
+    <section class="panel upload-panel" id="importar">
+      <div class="panel-head"><div><span class="eyebrow">ETAPA 01</span><h3>Importar documentos</h3><p>Selecione vários arquivos ou arraste-os para a área abaixo.</p></div><span class="tag">IMPORTAÇÃO EM LOTE</span></div>
+      <label class="dropzone" id="dropzone">
+        <input id="fileInput" type="file" multiple accept=".pdf,.xlsx,.xls,.csv,.docx,.txt,.xml,.jpg,.jpeg,.png,.webp">
+        <div class="upload-icon">↑</div><strong>Arraste seus arquivos até aqui</strong><span>ou <b>clique para selecionar</b></span>
+        <small>PDF · XLSX · CSV · DOCX · TXT · XML · JPG · PNG · WEBP · até 30 MB por arquivo</small>
+      </label>
+      <div id="uploadStatus" class="upload-status" aria-live="polite"></div>
+    </section>
+    <section class="panel" id="documents">
+      <div class="panel-head document-head"><div><span class="eyebrow">ETAPA 02</span><h3>Pesquisar documentos</h3><p>Pesquise pelo nome ou por palavras encontradas no conteúdo extraído.</p></div><a class="export" id="exportLink" href="/api/export.csv">↓ Exportar CSV</a></div>
+      <div class="search-wrap"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar arquivo, NF, código, produto, empresa ou qualquer texto..."></div>
+      <div class="table-wrap"><table><thead><tr><th>DOCUMENTO</th><th>FORMATO</th><th>IMPORTADO EM</th><th>STATUS</th><th></th></tr></thead><tbody id="documentRows"><tr><td colspan="5" class="empty">Carregando documentos...</td></tr></tbody></table></div>
+      <div class="list-footer" id="listFooter">Exibindo documentos recentes</div>
+    </section>
+    <footer>DOC INTELLIGENCE <span>Organização que começa no documento.</span></footer>
+  </main>
+  <nav class="mobile-nav" aria-label="Navegação principal">
+    <a href="/" class="mobile-link active"><span>⌂</span>Início</a>
+    <a href="#importar" class="mobile-link"><span>＋</span>Importar</a>
+    <a href="#documents" class="mobile-link"><span>▤</span>Arquivos</a>
+  </nav>
+  <dialog id="detailDialog"><div class="dialog-head"><div><span class="eyebrow">CONTEÚDO EXTRAÍDO</span><h3 id="detailTitle">Documento</h3></div><button id="closeDialog" class="close">×</button></div><pre id="detailText"></pre></dialog>
+  <script src="/static/app.js"></script>
+</body>
+</html>
